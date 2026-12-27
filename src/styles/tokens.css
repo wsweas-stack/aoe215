@@ -1,21 +1,46 @@
 :root {
-  /* Sampled orange identity plus navy and paper tones explicitly approved by the user. */
-  --brand-primary: #F45E08;
-  --brand-secondary: #172D46;
-  --brand-ink: #172D46;
-  --brand-paper: #FCF8F2;
-  --brand-orange-deep: color-mix(in srgb, var(--brand-primary) 72%, var(--brand-ink));
-  --brand-sand: color-mix(in srgb, var(--brand-paper) 88%, var(--brand-primary));
+  --brand-primary: #D4560C;
+  --brand-primary-translucent: rgba(212, 86, 12, 0.8);
+  --brand-footer-background: linear-gradient(to left, color-mix(in srgb, var(--brand-primary) 90%, var(--brand-hover)) 0%, color-mix(in srgb, color-mix(in srgb, var(--brand-primary) 78%, var(--brand-bright-orange)) 90%, var(--brand-hover)) 52%, color-mix(in srgb, var(--brand-primary) 90%, var(--brand-hover)) 100%);
+  --brand-hover: #B9470B;
+  --brand-medium-orange: #963500;
+  --brand-soft-orange: #F5A04D;
+  --brand-bright-orange: #F07818;
+  --brand-golden-orange: #FFC078;
+  --brand-light-orange: #FFD5B5;
+  --brand-peach: #FFD5B5;
+  --brand-orange-background: #FFF0E5;
+  --brand-very-light-orange: var(--brand-orange-background);
+  --brand-pale: var(--brand-orange-background);
+  --brand-secondary: var(--brand-primary);
+  --brand-deep-burnt: #702500;
+  --brand-burnt-orange: #963500;
+  --brand-ink: #702500;
+  --brand-footer-gradient: linear-gradient(120deg, color-mix(in srgb, var(--brand-deep-burnt) 78%, var(--brand-primary)) 0%, color-mix(in srgb, var(--brand-burnt-orange) 78%, var(--brand-primary)) 48%, color-mix(in srgb, var(--brand-hover) 78%, var(--brand-primary)) 100%);
+  --brand-muted-text: #963500;
+  --brand-paper: #FFF0E5;
+  --brand-white: #FFFFFF;
+  --brand-border: #FFD5B5;
+  --brand-footer: #702500;
+  --brand-bright: var(--brand-light-orange);
+  --brand-soft-peach: var(--brand-peach);
+  --brand-light-peach: var(--brand-peach);
+  --brand-orange-deep: var(--brand-hover);
+  --brand-sand: var(--brand-paper);
+  --nav-gradient: linear-gradient(105deg, color-mix(in srgb, var(--brand-primary) 14%, var(--brand-paper)), color-mix(in srgb, var(--brand-primary) 8%, var(--brand-paper)));
+  --home-peach-background: #FFF0E5;
+  --home-nav-gradient: linear-gradient(105deg, color-mix(in srgb, var(--brand-light-orange) 44%, var(--home-peach-background)), color-mix(in srgb, var(--brand-light-orange) 22%, var(--home-peach-background)));
+  --home-hero-gradient: radial-gradient(ellipse at 82% 50%, color-mix(in srgb, var(--brand-light-orange) 38%, var(--home-peach-background)) 0, transparent 52%), radial-gradient(ellipse at 74% 28%, color-mix(in srgb, var(--brand-primary) 8%, transparent), transparent 42%), linear-gradient(125deg, color-mix(in srgb, var(--brand-light-orange) 26%, var(--home-peach-background)) 0%, var(--home-peach-background) 48%, color-mix(in srgb, var(--brand-light-orange) 45%, var(--home-peach-background)) 100%);
 
-  --brand-50: color-mix(in srgb, var(--brand-primary) 8%, var(--brand-paper));
-  --brand-100: color-mix(in srgb, var(--brand-primary) 18%, var(--brand-paper));
-  --brand-300: color-mix(in srgb, var(--brand-primary) 55%, var(--brand-paper));
+  --brand-50: var(--brand-pale);
+  --brand-100: var(--brand-peach);
+  --brand-300: var(--brand-soft-orange);
   --brand-500: var(--brand-primary);
-  --brand-700: color-mix(in srgb, var(--brand-primary) 75%, var(--brand-ink));
-  --brand-900: color-mix(in srgb, var(--brand-primary) 35%, var(--brand-ink));
+  --brand-700: var(--brand-hover);
+  --brand-900: var(--brand-hover);
 
   --bg: var(--brand-paper);
-  --ink: var(--brand-ink);
+  --ink: #000000;
   --surface: color-mix(in srgb, var(--brand-paper) 92%, var(--brand-ink));
   --surface-strong: color-mix(in srgb, var(--brand-paper) 82%, var(--brand-primary));
   --mut: color-mix(in srgb, var(--brand-ink) 76%, var(--brand-paper));
@@ -24,8 +49,8 @@
   --accent-wash: color-mix(in srgb, var(--brand-primary) 12%, var(--brand-paper));
   --accent-deep: var(--brand-secondary);
 
-  --font-ar: "IBM Plex Sans Arabic", "IBM Plex Fallback", "Noto Sans Arabic", Tahoma, sans-serif;
-  --font-display: "IBM Plex Sans Arabic", "IBM Plex Fallback", "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-ar: "Tajawal", "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-display: "Tajawal", "Noto Sans Arabic", Tahoma, sans-serif;
   --fs-sm: .95rem;
   --fs-md: 1.0625rem;
   --fs-lg: 1.3125rem;

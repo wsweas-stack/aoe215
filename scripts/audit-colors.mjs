@@ -7,6 +7,10 @@ const palette = JSON.parse(fs.readFileSync(path.join(root, 'brand-colors.json'),
 const allowed = new Set(Object.values(palette.tokens).map((value) => value.toLowerCase()));
 const extensions = new Set(['.css', '.js', '.jsx', '.ts', '.tsx', '.html', '.svg']);
 const ignored = new Set(['node_modules', 'dist', '.git']);
+const preservedAssetPaths = new Set([
+  'public/assets/economy-logo.svg',
+  'public/images/logo-economy.svg',
+]);
 const failures = [];
 
 function walk(directory) {
@@ -15,6 +19,8 @@ function walk(directory) {
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (extensions.has(path.extname(entry.name).toLowerCase())) {
+      const relative = path.relative(root, full).split(path.sep).join('/');
+      if (preservedAssetPaths.has(relative)) continue;
       const source = fs.readFileSync(full, 'utf8');
       const matches = source.matchAll(/#[0-9a-fA-F]{3,8}\b/g);
       for (const match of matches) {
@@ -34,4 +40,4 @@ if (failures.length) {
   for (const failure of failures) console.error(` - ${failure}`);
   process.exit(1);
 }
-console.log(`Color audit passed: ${allowed.size} sampled brand tokens; all additional shades use CSS color-mix().`);
+console.log(`Color audit passed: ${allowed.size} approved brand tokens; all additional shades use CSS color-mix().`);

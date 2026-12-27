@@ -12,6 +12,7 @@
     "verify": "node scripts/verify-project.mjs"
   },
   "dependencies": {
+    "gsap": "^3.13.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

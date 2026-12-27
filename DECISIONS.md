@@ -11,7 +11,7 @@
 9. **Themes:** All fourteen theme variations use the locked tokens and CSS `color-mix()` derivations. Manual light/dark control and system-preference mode are supported.
 10. **Missing original data:** Statistics, partner logos, social profile URLs, testimonial avatars, and the ambiguous phone string are left as placeholders or shown exactly as present in the source; see CONTENT-TODO.md.
 11. **About route:** The navigation item is specified in DESIGN.md, but its current live URL slug could not be confirmed through the public page extraction. `/من-نحن/` is the local route pending verification against the live site's menu link.
-12. **Fonts:** Uses Alexandria for display headings and IBM Plex Sans Arabic for body copy, with system fallbacks. Google Fonts are preconnected and use `display=swap` through the provider stylesheet.
+12. **Fonts:** Uses Tajawal for Arabic body copy and display headings, with system fallbacks. Google Fonts are loaded with `display=swap`.
 13. **Verification boundary:** The brand-color audit passed and all TypeScript/TSX files passed a syntax transpile check. A full TypeScript/Vite production build and Lighthouse run were not completed because npm dependency installation timed out in this environment; run `npm install` and `npm run build` in the deployment environment before publishing. No Lighthouse score or Core Web Vitals result is claimed.
 
 
@@ -20,7 +20,7 @@
 - Kept the sampled brand orange (`#F45E08`) as the dominant signature and retained the original Arabic copy and navigation structure.
 - Added navy (`#172D46`) as a complementary secondary color because the user explicitly approved navy and coordinated colors in the revision request. Warm paper (`#FCF8F2`) improves the reading surface; remaining shades are derived through `color-mix()`.
 - Replaced abstract placeholder visuals in press, technology, culture, books, and events with relevant editorial photography from Unsplash. The images are illustrative only and are not implied to depict AOE, its partners, or actual company events. See `IMAGE-CREDITS.md`.
-- Changed display/body type pairing to Alexandria + IBM Plex Sans Arabic; adjusted sizes by hierarchy and viewport instead of applying one size throughout.
+- Uses Tajawal for both display and body text, with sizes adjusted by hierarchy and viewport instead of applying one size throughout.
 - Preserved the four `1+` hero-stat placeholders from the source and improved the count-up reveal. No real metrics were invented.
 - Rebuilt the contact block into an asymmetric navy contact panel. The source phone sequence is still shown as supplied because its order is unclear; no social-profile URLs were fabricated.
 - Kept the existing reveal/slider/timeline/theme behavior and reduced imagery costs with responsive `srcset`, `sizes`, `auto=format`, and lazy loading below the fold.

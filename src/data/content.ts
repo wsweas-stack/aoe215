@@ -1,4 +1,4 @@
-export type Article = { title: string; href: string; category?: string; number?: string; visual?: string };
+export type Article = { title: string; href: string; category?: string; number?: string; visual?: string; answer?: string };
 export type PageMeta = { title: string; kind: string };
 
 export const navigation = [
@@ -47,9 +47,9 @@ export const featuredArticles = [
 ];
 
 export const technologyArticles = [
-  { title: 'دور التكنولوجيا في تسريع نمو الاقتصاد الإبداعي', href: '/دور-التكنولوجيا-في-تسريع-نمو-الاقتصاد/', visual: 'network' },
-  { title: 'الابتكار في العالم العربي.. من التحديات إلى الفرص', href: '/الابتكار-في-العالم-العربي-من-التحديات/', visual: 'signal' },
-  { title: 'الشباب العربي وصناعة المستقبل من خلال الإبداع والابتكار', href: '/الشباب-العربي-وصناعة-المستقبل-من-خلال/', visual: 'future' }
+  { title: 'دور التكنولوجيا في تسريع نمو الاقتصاد الإبداعي', href: '/دور-التكنولوجيا-في-تسريع-نمو-الاقتصاد/', visual: 'network', answer: 'تُسرّع التقنيات الرقمية وصول المبدعين إلى الجمهور والأسواق، وتساعدهم على تطوير المنتجات والخدمات وتوسيع فرص نموها.' },
+  { title: 'الابتكار في العالم العربي.. من التحديات إلى الفرص', href: '/الابتكار-في-العالم-العربي-من-التحديات/', visual: 'signal', answer: 'يحوّل الابتكار التحديات إلى فرص عبر حلول جديدة تستجيب لاحتياجات المجتمعات وتدعم تنافسية المشاريع العربية.' },
+  { title: 'الشباب العربي وصناعة المستقبل من خلال الإبداع والابتكار', href: '/الشباب-العربي-وصناعة-المستقبل-من-خلال/', visual: 'future', answer: 'عندما تتوفر للشباب المعرفة والتقنية والفرص، يستطيعون تحويل طاقاتهم الإبداعية إلى مشاريع تخلق فرص عمل وتدفع الاقتصاد إلى الأمام.' }
 ];
 
 export const cultureArticles = [
@@ -106,7 +106,7 @@ export const libraryBooks = [
   'من الموهبة إلى الاحتراف.. كيف تبني مسيرتك الإبداعية؟'
 ];
 
-export const pageMeta = {
+export const pageMeta: Record<string, PageMeta> = {
   '/شركاتنا/': { title: 'شركاتنا', kind: 'companies' },
   '/صحافة-الاقتصاد-البرتقالي/': { title: 'صحافة الاقتصاد البرتقالي', kind: 'press' },
   '/الابتكار-والتكنولوجيا/': { title: 'الابتكار والتكنولوجيا', kind: 'technology' },

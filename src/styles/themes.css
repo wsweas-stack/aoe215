@@ -125,6 +125,7 @@ html[data-mode="light"] {
   --line-strong: color-mix(in srgb, var(--brand-ink) 36%, transparent);
   --accent-wash: color-mix(in srgb, var(--brand-primary) 12%, var(--brand-paper));
 }
+
 @media (prefers-color-scheme: dark) {
   html[data-mode="auto"] {
     --bg: var(--brand-ink);
@@ -137,3 +138,39 @@ html[data-mode="light"] {
     --accent-wash: color-mix(in srgb, var(--brand-primary) 22%, var(--brand-ink));
   }
 }
+
+/* Keep named and OS dark variants light for the approved pastel identity. */
+html[data-theme="signature-dark"],
+html[data-theme="glow"],
+html[data-theme="bold"],
+html[data-theme="ink"],
+html[data-theme="dusk"],
+html[data-mode="dark"] {
+  --bg: var(--brand-paper);
+  --ink: var(--brand-ink);
+  --surface: var(--brand-white);
+  --surface-strong: var(--brand-pale);
+  --mut: color-mix(in srgb, var(--brand-ink) 76%, var(--brand-paper));
+  --line: color-mix(in srgb, var(--brand-ink) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--brand-ink) 36%, transparent);
+  --accent-wash: color-mix(in srgb, var(--brand-primary) 12%, var(--brand-paper));
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-mode="auto"] {
+    --bg: var(--brand-paper);
+    --ink: var(--brand-ink);
+    --surface: var(--brand-white);
+    --surface-strong: var(--brand-pale);
+    --mut: color-mix(in srgb, var(--brand-ink) 76%, var(--brand-paper));
+    --line: color-mix(in srgb, var(--brand-ink) 16%, transparent);
+    --line-strong: color-mix(in srgb, var(--brand-ink) 36%, transparent);
+    --accent-wash: color-mix(in srgb, var(--brand-primary) 12%, var(--brand-paper));
+  }
+}
+
+html[data-theme],
+html[data-mode] {
+  --ink: #000000;
+}
+

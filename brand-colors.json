@@ -1,22 +1,39 @@
 {
   "brand": "Arab Orange Economy (AOE)",
-  "source": "User-uploaded brand artwork: WhatsApp-Image-2026-08-13-at-3.07.28-PM.webp",
+  "source": "Approved Arab Orange Economy (AOE) orange-only palette",
   "sampling": {
-    "method": "RGB pixel-frequency sampling; anti-aliased edge pixels excluded when selecting dominant colors",
-    "primary": "Most frequent orange sample in the artwork",
-    "paper": "Dominant near-white sample in the artwork",
-    "secondaryAndInk": "Deep navy approved by the user as a complementary secondary color; the original orange remains the primary identity color."
+    "method": "Approved palette tokens",
+    "primary": "Brand Orange",
+    "paper": "Cream",
+    "secondaryAndInk": "Orange scale accents and dark brown-orange text"
   },
   "tokens": {
-    "brand-primary": "#F45E08",
-    "brand-secondary": "#172D46",
-    "brand-ink": "#172D46",
-    "brand-paper": "#FCF8F2"
+    "press-orange": "#d5590f",
+    "press-background": "#fbe9dc",
+    "press-card": "#fff8f2",
+    "press-dark": "#24130a",
+    "press-secondary": "#a0521f",
+    "brand-primary": "#D4560C",
+    "brand-hover": "#B9470B",
+    "brand-medium-orange": "#963500",
+    "brand-soft-orange": "#F5A04D",
+    "brand-bright-orange": "#F07818",
+    "brand-golden-orange": "#FFC078",
+    "brand-light-orange": "#FFD5B5",
+    "brand-peach": "#FFD5B5",
+    "brand-orange-background": "#FFF0E5",
+    "brand-burnt-orange": "#963500",
+    "brand-deep-burnt": "#702500",
+    "brand-ink": "#702500",
+    "brand-muted-text": "#963500",
+    "brand-border": "#FFD5B5",
+    "brand-paper": "#FFF0E5",
+    "brand-white": "#FFFFFF",
+    "brand-footer": "#702500"
   },
   "notes": [
-    "The orange primary is sampled from the user-uploaded brand artwork.",
-    "The user explicitly approved adding navy and coordinated neutral tones in the current revision.",
-    "The square uploaded artwork is a brand reference, not the original transparent horizontal logo asset.",
-    "All remaining shades are derived with CSS color-mix() from the approved orange, navy and paper tokens."
+    "Use only the approved orange-only palette.",
+    "All intermediate shades should be produced through CSS color-mix() from approved tokens.",
+    "No layout, typography, spacing, routing, or component structure changes are included."
   ]
 }
