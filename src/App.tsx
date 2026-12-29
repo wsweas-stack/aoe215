@@ -114,7 +114,7 @@ function Counter({ label, value = 1 }: { label: string; value?: number }) {
 function BrandWordmark() {
   return (
     <a className="brand-wordmark" href="/" aria-label="الاقتصاد البرتقالي العربي - الرئيسية">
-      <img className="brand-wordmark__logo" src="/images/لوجو-الاقتصاد.png" alt="الاقتصاد البرتقالي العربي" />
+      <img className="brand-wordmark__logo" src="/images/لوجو-الاقتصاد.png" alt="الاقتصاد البرتقالي العربي" width="240" height="80" />
     </a>
   );
 }
@@ -200,7 +200,7 @@ function ArticleVisual({ type = 'orbit', className = '' }: { type?: string; clas
   );
 }
 
-function ArticleCard({ article, compact = false, index = 0, showNumber = true }: { article: Article; compact?: boolean; index?: number; showNumber?: boolean }) {
+const ArticleCard = React.memo(function ArticleCard({ article, compact = false, index = 0, showNumber = true }: { article: Article; compact?: boolean; index?: number; showNumber?: boolean }) {
   const visual = article.visual || ['orbit', 'idea', 'future'][index % 3];
   const image = visualPhotos[visual] || photos.studio;
   return (
@@ -216,7 +216,7 @@ function ArticleCard({ article, compact = false, index = 0, showNumber = true }:
       </div>
     </a>
   );
-}
+});
 
 function NativeSlider({ children, label = 'محتوى متحرك', className = '' }: React.PropsWithChildren<{ label?: string; className?: string }>) {
   const sliderRef = useRef<HTMLDivElement | null>(null);
@@ -620,10 +620,10 @@ function OpinionsSection() {
         <div className="opinions-redesign__portrait">
           <div className={`opinions-redesign__portrait-card ${flipping ? 'is-flipping' : ''}`}>
             <div className="opinions-redesign__portrait-face opinions-redesign__portrait-face--front">
-              <img src={current.image} alt={current.name} />
+              <img src={current.image} alt={current.name} width="520" height="520" loading="lazy" decoding="async" />
             </div>
             <div className="opinions-redesign__portrait-face opinions-redesign__portrait-face--back">
-              <img src={nextAuthor.image} alt="" />
+              <img src={nextAuthor.image} alt="" width="520" height="520" loading="lazy" decoding="async" />
             </div>
           </div>
           <div className="opinions-redesign__texture" aria-hidden="true" />
@@ -642,7 +642,7 @@ function OpinionsSection() {
         <div className="opinions-redesign__thumbs" aria-label="اختيار مؤلف">
           {testimonials.map((person, index) => (
             <button type="button" className={active === index ? 'is-active' : ''} onClick={() => chooseAuthor(index)} aria-label={`عرض رأي ${person.name}`} key={person.name}>
-              {person.image ? <img src={person.image} alt="" /> : <span>{person.initials}</span>}
+              {person.image ? <img src={person.image} alt="" width="88" height="88" loading="lazy" decoding="async" /> : <span>{person.initials}</span>}
             </button>
           ))}
         </div>
@@ -700,7 +700,7 @@ function LegacyOpinionsSection() {
           <div className="testimonial-content" key={active}>
             <p>“{current.summary || current.quote}”</p>
             <div className="testimonial-author">
-              {current.image ? <img className="avatar-orbit avatar-orbit--photo" src={current.image} alt={current.name} /> : <span className="avatar-orbit">{current.initials}</span>}
+              {current.image ? <img className="avatar-orbit avatar-orbit--photo" src={current.image} alt={current.name} width="84" height="84" loading="lazy" decoding="async" /> : <span className="avatar-orbit">{current.initials}</span>}
               <span><strong>{current.name}</strong><small>{current.role}</small></span>
             </div>
           </div>
@@ -800,7 +800,7 @@ function OpinionsBook() {
   const renderPage = (item: typeof testimonials[number] | undefined, page: 'right' | 'left', folio: number) => item ? (
     <article className={`book-page book-page--${page}`}>
       <div className="book-page__author">
-        {item.image ? <img src={item.image} alt={item.name} /> : <span className="avatar-orbit">{item.initials}</span>}
+        {item.image ? <img src={item.image} alt={item.name} width="96" height="96" loading="lazy" decoding="async" /> : <span className="avatar-orbit">{item.initials}</span>}
         <div><strong>{item.name}</strong><small>{item.role}</small></div>
       </div>
       <span className="book-page__mark" aria-hidden="true">“</span>
@@ -1093,7 +1093,7 @@ function PartnersSection() {
         <div className="partner-track">
           {[...partnerLogos, ...partnerLogos].map((logo, index) => (
             <span className="partner-logo" key={`${logo.src}-${index}`}>
-              <img src={logo.src} alt={logo.alt} loading="lazy" />
+              <img src={logo.src} alt={logo.alt} width="160" height="80" loading="lazy" decoding="async" />
             </span>
           ))}
         </div>
@@ -1667,4 +1667,4 @@ function App() {
   return <div className={`app-shell ${isHome ? 'app-shell--home' : 'app-shell--interior'} ${meta?.kind === 'about' ? 'app-shell--about' : ''} ${meta?.kind === 'culture' ? 'app-shell--culture' : ''}`}><Header chatOpen={chatOpen} onChatToggle={() => setChatOpen((open) => !open)} />{isHome ? <HomePage /> : meta ? <InnerPage meta={meta} /> : isArticle ? <ArticlePage /> : <HomePage />}{meta?.kind !== 'culture' && <FloatingChatbot isOpen={chatOpen} onToggle={() => setChatOpen((open) => !open)} />}</div>;
 }
 
-export default App;
+export default React.memo(App);
